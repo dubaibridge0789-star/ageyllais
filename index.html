@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDRS+ | وكالة الذكاء الاصطناعي المتقدمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #080808;
+    --black2: #0F0F0F;
+    --black3: #141414;
+    --white: #F5F0E8;
+    --white2: #EDE8DC;
+    --gray: #888;
+    --gray2: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.98), transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,168,76,0.4);
+  }
+
+  .nav-logo span {
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 300;
+    display: block;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: -4px;
+  }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 12px 28px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 120px 20px 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 80%);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 30px;
+    padding: 8px 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    background: rgba(201,168,76,0.05);
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '◆';
+    font-size: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 10px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+
+  .hero-title .udrs {
+    color: var(--gold);
+    text-shadow: 0 0 60px rgba(201,168,76,0.5), 0 0 120px rgba(201,168,76,0.2);
+    display: inline-block;
+  }
+
+  .hero-title .plus {
+    color: var(--white);
+    font-size: 0.5em;
+    vertical-align: super;
+  }
+
+  .hero-subtitle-line {
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    letter-spacing: 6px;
+    color: var(--white2);
+    opacity: 0.5;
+    font-weight: 300;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    max-width: 650px;
+    margin: 0 auto 50px;
+    font-weight: 400;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    color: var(--black);
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 18px 40px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(201,168,76,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(201,168,76,0.5); }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 18px 40px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    padding: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .stat-item {
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--black2);
+    position: relative;
+  }
+
+  .stat-number {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 120px 60px; }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.6);
+    max-width: 560px;
+  }
+
+  /* ─── UDRS+ PILLARS ─── */
+  #udrs {
+    background: var(--black2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #udrs::before {
+    content: 'UDRS+';
+    position: absolute;
+    font-size: 20vw;
+    font-weight: 900;
+    font-family: 'Tajawal', sans-serif;
+    color: rgba(201,168,76,0.02);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -10px;
+  }
+
+  .udrs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .udrs-card {
+    background: var(--black2);
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .udrs-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .udrs-card:hover::before { opacity: 1; }
+  .udrs-card:hover { background: #111; }
+
+  .udrs-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .udrs-card:hover::after { width: 100%; }
+
+  .card-letter {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.4s;
+  }
+
+  .udrs-card:hover .card-letter { color: rgba(201,168,76,0.25); }
+
+  .card-tag {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .card-title-ar {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.55);
+    font-weight: 400;
+  }
+
+  .card-accent {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 14px;
+    border-radius: 1px;
+    font-weight: 600;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--black); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-top: 2px solid transparent;
+  }
+
+  .service-card:hover {
+    background: var(--black3);
+    border-top-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    background: rgba(201,168,76,0.05);
+    transition: all 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+  }
+
+  .service-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .service-badge {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ─── AI FEATURE BANNER ─── */
+  #ai-banner {
+    padding: 0 60px;
+    margin: 0;
+  }
+
+  .ai-inner {
+    background: linear-gradient(135deg, #0A0800, #0D0900, #060500);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-inner::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .ai-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+  }
+
+  .ai-label .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .ai-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .ai-features-list {
+    list-style: none;
+    margin-top: 30px;
+  }
+
+  .ai-features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    font-size: 1rem;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.5;
+  }
+
+  .ai-features-list li:last-child { border-bottom: none; }
+
+  .li-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .ai-visual {
+    position: relative;
+  }
+
+  .terminal {
+    background: #050505;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+  }
+
+  .terminal-bar {
+    background: #0A0A0A;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .t-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .t-dot.red { background: #FF5F57; }
+  .t-dot.yellow { background: #FEBC2E; }
+  .t-dot.green { background: #28C840; }
+
+  .terminal-title {
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.3);
+    margin-right: auto;
+    margin-left: auto;
+    letter-spacing: 1px;
+  }
+
+  .terminal-body {
+    padding: 24px;
+    font-size: 0.8rem;
+    line-height: 2;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .t-line { display: block; }
+  .t-gold { color: var(--gold); }
+  .t-green { color: #4CAF50; }
+  .t-blue { color: #64B5F6; }
+  .t-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--gold);
+    vertical-align: middle;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--black2); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+    background: rgba(201,168,76,0.06);
+    position: relative;
+  }
+
+  .step-card {
+    background: var(--black2);
+    padding: 50px 36px;
+    position: relative;
+  }
+
+  .step-number {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -3px;
+  }
+
+  .step-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.8;
+  }
+
+  .step-line {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to left, var(--gold), transparent);
+    opacity: 0.15;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--black); position: relative; overflow: hidden; }
+
+  #testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .testi-card {
+    background: var(--black);
+    padding: 50px 40px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .testi-card:hover {
+    background: var(--black3);
+    transform: translateY(-3px);
+  }
+
+  .testi-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .testi-text {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.7);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .testi-text::before {
+    content: '"';
+    font-size: 4rem;
+    color: rgba(201,168,76,0.12);
+    font-family: Georgia, serif;
+    position: absolute;
+    top: -20px;
+    right: -10px;
+    line-height: 1;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--black);
+    border: 2px solid rgba(201,168,76,0.3);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 1px;
+  }
+
+  .author-country {
+    font-size: 1.1rem;
+    margin-right: 4px;
+  }
+
+  /* ─── CTA SECTION ─── */
+  #cta {
+    background: var(--black2);
+    text-align: center;
+    padding: 140px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at center, rgba(201,168,76,0.06), transparent 70%);
+  }
+
+  .cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 30px;
+    padding: 8px 20px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .cta-desc {
+    font-size: 1.15rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 500px;
+    margin: 0 auto 50px;
+    line-height: 1.9;
+  }
+
+  .cta-number {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-top: 30px;
+    display: block;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #040404;
+    padding: 60px 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 60px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.4);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 1px;
+  }
+
+  .footer-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 10px 20px;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .footer-whatsapp:hover {
+    background: rgba(201,168,76,0.1);
+    box-shadow: 0 0 20px rgba(201,168,76,0.15);
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9000;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.1); }
+
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .whatsapp-float:hover { animation: none; transform: scale(1.1); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 16px 24px; }
+    section { padding: 80px 24px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 20px 24px; }
+    .udrs-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .ai-inner { grid-template-columns: 1fr; gap: 40px; padding: 50px 30px; }
+    #ai-banner { padding: 0 24px; }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-links { gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .udrs-card { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    UDRS<span style="color:var(--gold);font-size:1.2em;">+</span>
+    <span>وكالة الذكاء الاصطناعي</span>
+  </div>
+  <a href="https://wa.me/905016640020" target="_blank" class="nav-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    احجز استشارتك المجانية
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;max-width:900px;">
+    <div class="hero-eyebrow">الوكالة الرائدة في الذكاء الاصطناعي</div>
+    <h1 class="hero-title">
+      <span class="udrs">UDRS<span class="plus">+</span></span>
+    </h1>
+    <div class="hero-subtitle-line">Unique · Done · Risk-Free · Speed · Plus</div>
+    <p class="hero-desc">
+      النظام الوحيد في السوق الذي يجمع بين الذكاء الاصطناعي المتقدم والأتمتة الكاملة لتحويل عملك من العادي إلى الاستثنائي — بدون مجهود منك.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/905016640020" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        ابدأ الآن عبر واتساب
+      </a>
+      <a href="#udrs" class="btn-secondary">اكتشف المنهجية ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-number">+500</div>
+    <div class="stat-label">عميل راضٍ</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">24/7</div>
+    <div class="stat-label">خدمة متواصلة</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">0</div>
+    <div class="stat-label">مخاطرة على العميل</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">3X</div>
+    <div class="stat-label">نمو متوسط في الإيرادات</div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- UDRS+ PILLARS -->
+<section id="udrs">
+  <div class="section-eyebrow">المنهجية الحصرية</div>
+  <h2 class="section-title">نظام <em>UDRS+</em><br>الفريد من نوعه</h2>
+  <p class="section-desc">أربعة أعمدة راسخة + بُعد خامس لا تجده في أي مكان آخر. هذا ليس مجرد خدمة — هذا نظام متكامل لإعادة بناء مستقبلك الرقمي.</p>
+  <div class="udrs-grid">
+
+    <div class="udrs-card reveal">
+      <div class="card-letter">U</div>
+      <div class="card-tag">Unique Mechanism</div>
+      <div class="card-title-ar">الآلية الفريدة — التميّز الحقيقي</div>
+      <p class="card-desc">لا نقدّم حلولاً جاهزة من القالب. نُحلّل مشكلتك بعمق ونصمم آليةً ذكيةً مخصصةً لك وحدك — حلٌّ لن تجده عند أي منافس في السوق. هويتك التجارية ستصبح سلاحاً لا يُقهر.</p>
+      <span class="card-accent">✦ حل مصمّم خصيصاً لك</span>
+    </div>
+
+    <div class="udrs-card reveal">
+      <div class="card-letter">D</div>
+      <div class="card-tag">Done For You</div>
+      <div class="card-title-ar">خدمة جاهزة — نتيجة بدون مجهود</div>
+      <p class="card-desc">نحن نتولى كل شيء: التخطيط، التنفيذ، التشغيل، والمتابعة. تستلم نتيجةً نهائيةً كاملةً دون أن تضطر لتخصيص وقت أو جهد من جانبك. أنت تتابع النمو — نحن نصنعه.</p>
+      <span class="card-accent">✦ تسليم تام ومضمون</span>
+    </div>
+
+    <div class="udrs-card reveal">
+      <div class="card-letter">R</div>
+      <div class="card-tag">Risk Reversal</div>
+      <div class="card-title-ar">إلغاء المخاطرة — قرارك "صفر مخاطرة"</div>
+      <p class="card-desc">ضمان فولاذي يحمي استثمارك بالكامل. إذا لم تحقق النتائج المتّفق عليها، نُعيد لك استثمارك دون أسئلة. قرارك معنا أمان مطلق — لأننا واثقون بما نقدّمه.</p>
+      <span class="card-accent">✦ ضمان الاسترداد الكامل</span>
+    </div>
+
+    <div class="udrs-card reveal">
+      <div class="card-letter">S</div>
+      <div class="card-tag">Speed & Scale</div>
+      <div class="card-title-ar">السرعة والتوسّع — الفريق الخفي</div>
+      <p class="card-desc">بفضل فريقنا الخفي من خبراء الذكاء الاصطناعي، ننفّذ في أيام ما يأخذ الآخرون أشهراً. سرعة قياسية بجودة استثنائية — وقدرة على التوسّع بلا حدود مع نمو أعمالك.</p>
+      <span class="card-accent">✦ تنفيذ خلال 72 ساعة</span>
+    </div>
+
+    <div class="udrs-card reveal" style="grid-column: 1 / -1; background: linear-gradient(135deg, #0A0800, var(--black2)); border-right: 3px solid var(--gold);">
+      <div style="display:flex;gap:60px;align-items:center;">
+        <div style="flex:1;">
+          <div class="card-letter" style="color:rgba(201,168,76,0.3);font-size:6rem;">+</div>
+          <div class="card-tag">THE PLUS FACTOR</div>
+          <div class="card-title-ar">العامل الاستثنائي — ما لا تعرفه المنافسة</div>
+          <p class="card-desc">الميّزة الخامسة الحصرية: نبني لك نظام <strong style="color:var(--gold);">ذكاء اصطناعي دائم</strong> يتعلّم من بياناتك ويتطوّر معك مع الزمن. ليس مجرد أداة — بل شريك رقمي ذكي يعمل 24/7 بدونك تماماً. هذا ما يجعل UDRS+ لا يُضاهى.</p>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <div style="font-size:5rem;margin-bottom:10px;">🤖</div>
+          <div style="font-size:0.75rem;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase;">ذكاء اصطناعي متطور</div>
+          <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <span style="border:1px solid rgba(201,168,76,0.25);padding:8px 16px;font-size:0.75rem;color:var(--gold);border-radius:2px;">أتمتة كاملة</span>
+            <span style="border:1px solid rgba(201,168,76,0.25);padding:8px 16px;font-size:0.75rem;color:var(--gold);border-radius:2px;">تعلّم مستمر</span>
+            <span style="border:1px solid rgba(201,168,76,0.25);padding:8px 16px;font-size:0.75rem;color:var(--gold);border-radius:2px;">لا توقف</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">خدماتنا الحصرية</div>
+  <h2 class="section-title">كل ما تحتاجه<br>في <em>مكان واحد</em></h2>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">أتمتة الذكاء الاصطناعي</div>
+      <p class="service-desc">أنظمة ذكاء اصطناعي متكاملة تُشغّل مهامك اليومية تلقائياً — من الردود على العملاء إلى إدارة المشاريع والتقارير المالية.</p>
+      <span class="service-badge">▸ AI Automation</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <div class="service-title">إنتاج المحتوى بالذكاء الاصطناعي</div>
+      <p class="service-desc">محتوى احترافي للسوشيال ميديا ينتجه الذكاء الاصطناعي يومياً: صور، فيديوهات، نصوص، وهاشتاقات — بصوتك وهويتك البصرية تماماً.</p>
+      <span class="service-badge">▸ AI Content Creation</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">📅</div>
+      <div class="service-title">نظام الحجز والمواعيد</div>
+      <p class="service-desc">بوت ذكي يستقبل العملاء ويحجز المواعيد ويُرسل التذكيرات على مدار الساعة — لا موظف يُكلّفك، لا فرصة تُضيّع.</p>
+      <span class="service-badge">▸ Smart Booking System</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">💬</div>
+      <div class="service-title">خدمة عملاء 24/7</div>
+      <p class="service-desc">مساعد ذكي يردّ على استفسارات عملائك بالعربية والإنجليزية والتركية على مدار 24 ساعة، 7 أيام أسبوعاً — بدقة إنسانية.</p>
+      <span class="service-badge">▸ 24/7 AI Support</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <div class="service-title">تحليل البيانات والتقارير</div>
+      <p class="service-desc">لوحات تحكم ذكية تُحلّل أداء عملك في الوقت الفعلي وتُقدّم توصيات استراتيجية مدعومة بالذكاء الاصطناعي.</p>
+      <span class="service-badge">▸ AI Analytics</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">استراتيجية النمو المدفوع بالذكاء</div>
+      <p class="service-desc">خطة نمو ذكية تُبنى على تحليل المنافسين، الجمهور، والسوق — تُنفَّذ تلقائياً بأنظمة UDRS+ الحصرية.</p>
+      <span class="service-badge">▸ AI Growth Strategy</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI BANNER -->
+<div id="ai-banner">
+  <div class="ai-inner">
+    <div>
+      <div class="ai-label"><span class="dot"></span>يعمل الآن · Live</div>
+      <h3 class="ai-title">الذكاء الاصطناعي<br>يعمل <em style="color:var(--gold);">بدلاً عنك</em></h3>
+      <p style="font-size:1rem;color:rgba(245,240,232,0.5);line-height:1.8;margin-top:14px;">بينما أنت نائم، يعمل نظامنا على توليد المحتوى، الرد على العملاء، وحجز المواعيد — كل ذلك بدون أي تدخّل منك.</p>
+      <ul class="ai-features-list">
+        <li><span class="li-icon">✓</span>ينشر 3-5 قطع محتوى يومياً على كل منصاتك تلقائياً</li>
+        <li><span class="li-icon">✓</span>يردّ على رسائل العملاء خلال ثوانٍ بأسلوبك الشخصي</li>
+        <li><span class="li-icon">✓</span>يحجز المواعيد ويُرسل التذكيرات ويتابع التأكيدات</li>
+        <li><span class="li-icon">✓</span>يُنتج تقارير أسبوعية عن أداء عملك تلقائياً</li>
+        <li><span class="li-icon">✓</span>يتعلّم ويتحسّن كلما زاد استخدامك له</li>
+      </ul>
+    </div>
+    <div class="ai-visual">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="terminal-title">UDRS+ AI System · Live</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-line"><span class="t-gold">$</span> <span class="t-blue">udrs.ai</span> --status</span>
+          <span class="t-line t-green">✓ AI Engine: ACTIVE</span>
+          <span class="t-line t-green">✓ Content Bot: RUNNING</span>
+          <span class="t-line t-green">✓ Booking System: ONLINE</span>
+          <span class="t-line t-green">✓ Support Agent: READY</span>
+          <span class="t-line"> </span>
+          <span class="t-line"><span class="t-gold">→</span> Posts generated today: <span class="t-green">7</span></span>
+          <span class="t-line"><span class="t-gold">→</span> Appointments booked: <span class="t-green">12</span></span>
+          <span class="t-line"><span class="t-gold">→</span> Chats handled: <span class="t-green">94</span></span>
+          <span class="t-line"> </span>
+          <span class="t-line"><span class="t-gold">$</span> <span class="t-cursor"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-eyebrow">كيف نعمل</div>
+  <h2 class="section-title">من <em>الصفر</em> إلى النتائج<br>في 4 خطوات</h2>
+  <div class="process-steps">
+    <div class="step-card reveal">
+      <div class="step-line"></div>
+      <div class="step-number">01</div>
+      <div class="step-title">جلسة الاستراتيجية</div>
+      <p class="step-desc">نُحلّل وضعك الحالي، أهدافك، وجمهورك في جلسة مجانية عبر واتساب — خلال 30 دقيقة نعرف تماماً ما تحتاجه.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-line"></div>
+      <div class="step-number">02</div>
+      <div class="step-title">بناء النظام المخصص</div>
+      <p class="step-desc">فريقنا يبني نظام UDRS+ المخصص لعملك: أتمتة، محتوى، حجز — كل شيء جاهز خلال 72 ساعة.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-line"></div>
+      <div class="step-number">03</div>
+      <div class="step-title">الإطلاق والتشغيل</div>
+      <p class="step-desc">نُشغّل النظام بالكامل، نراقبه، نضبطه، ونضمن أنه يعمل بأعلى كفاءة من اليوم الأول — بدون أي مجهود منك.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-line"></div>
+      <div class="step-number">04</div>
+      <div class="step-title">النمو والتوسّع</div>
+      <p class="step-desc">نتابع النتائج معك شهرياً ونطوّر النظام باستمرار — لأننا شريكك في النجاح، لا مجرد مزوّد خدمة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-eyebrow">آراء عملائنا</div>
+  <h2 class="section-title">يقولون عنّا <em>بصدق</em></h2>
+  <div class="testimonials-grid">
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">UDRS+ غيّرت طريقة إدارتي للأعمال بالكامل. نظام الحجز التلقائي وحده وفّر عليّ ما يزيد عن 4 ساعات يومياً. النتائج ظهرت من الأسبوع الأول.</p>
+      <div class="testi-author">
+        <div class="author-avatar">خ</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇸🇦</span> خالد العمري</div>
+          <div class="author-role">مؤسس شركة عقارية — الرياض</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">كنت أشكّ في البداية، لكن ضمان صفر مخاطرة أقنعني بالتجربة. اليوم أتمنى لو بدأت معهم قبل سنة كاملة. المحتوى الذي يُنتجه الذكاء الاصطناعي أفضل مما كنت أكتبه بنفسي!</p>
+      <div class="testi-author">
+        <div class="author-avatar">م</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇦🇪</span> منى الشامسي</div>
+          <div class="author-role">مدرّبة لياقة بدنية — دبي</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">بنوا لنا نظاماً متكاملاً: ردود تلقائية، جدولة محتوى، وتقارير أسبوعية. ربحنا 3 عملاء جدد في الأسبوع الأول فقط بفضل البوت الذكي.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ا</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇰🇼</span> أحمد البدر</div>
+          <div class="author-role">صاحب مطعم — الكويت</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">الفريق محترف جداً وسريع الاستجابة. نفّذوا كل شيء خلال 3 أيام فقط. الأتمتة الكاملة تعني أن عملي يعمل حتى عندما أكون في إجازة — هذه رفاهية لم أتخيّلها.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ن</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇶🇦</span> نورة المنصوري</div>
+          <div class="author-role">مستشارة تسويق — قطر</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">استثمرت معهم وكان قراراً ذكياً. عائد الاستثمار جاء خلال الشهر الأول. الذكاء الاصطناعي ينتج محتوى أفضل مما كنت أدفع فيه لمئات الدولارات شهرياً.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ع</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇯🇴</span> عمر الخطيب</div>
+          <div class="author-role">رائد أعمال رقمي — الأردن</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">لم أتوقع كل هذا بهذا السعر. الخدمة راقية، التنفيذ دقيق، والدعم لا يتوقف. UDRS+ ليست خدمة — هي شريك حقيقي في بناء المستقبل الرقمي لعملي.</p>
+      <div class="testi-author">
+        <div class="author-avatar">ر</div>
+        <div>
+          <div class="author-name"><span class="author-country">🇲🇦</span> رانيا بنسالم</div>
+          <div class="author-role">مديرة مركز تجميل — الدار البيضاء</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="position:relative;z-index:1;">
+    <div class="cta-badge">◆ احجز الآن ◆</div>
+    <h2 class="cta-title">جاهز لتحويل<br><em style="color:var(--gold);">عملك؟</em></h2>
+    <p class="cta-desc">استشارة مجانية — لا التزام، لا مخاطرة. فقط خطوة واحدة تفصلك عن نظام يعمل بدلاً عنك على مدار الساعة.</p>
+    <a href="https://wa.me/905016640020" target="_blank" class="btn-primary" style="display:inline-flex;font-size:1.1rem;padding:22px 50px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      تحدّث معنا الآن على واتساب
+    </a>
+    <span class="cta-number">+90 501 664 0020</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">UDRS<span style="color:var(--gold);">+</span></div>
+      <div class="footer-tagline">وكالة الذكاء الاصطناعي المتقدمة</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>الخدمات</h4>
+        <ul>
+          <li>أتمتة الذكاء الاصطناعي</li>
+          <li>إنتاج المحتوى</li>
+          <li>نظام المواعيد</li>
+          <li>خدمة العملاء AI</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>المنهجية</h4>
+        <ul>
+          <li>Unique (U)</li>
+          <li>Done For You (D)</li>
+          <li>Risk Reversal (R)</li>
+          <li>Speed + Plus (S+)</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>واتساب: +90 501 664 0020</li>
+          <li>استشارة مجانية</li>
+          <li>خدمة 24/7</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 UDRS+ · جميع الحقوق محفوظة · صُنع بالذكاء الاصطناعي</div>
+    <a href="https://wa.me/905016640020" target="_blank" class="footer-whatsapp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      واتساب: +90 501 664 0020
+    </a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/905016640020" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.udrs-grid, .services-grid, .testimonials-grid, .process-steps').forEach(grid => {
+    const children = grid.querySelectorAll('.reveal');
+    children.forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+
+  // Animated counter
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.floor(eased * target);
+      el.textContent = (suffix === '+' ? '+' : '') + val + (suffix === '%' ? '%' : suffix === '/7' ? '/7' : '');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Counter observer
+  const statNumbers = document.querySelectorAll('.stat-number');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        if (text.includes('+500')) animateCounter(el, 500, '+');
+        else if (text.includes('24')) { /* keep as is */ }
+        else if (text.includes('3X')) { /* keep as is */ }
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statNumbers.forEach(el => counterObs.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(8,8,8,0.98)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(8,8,8,0.98), transparent)';
+    }
+  });
+</script>
+</body>
+</html>
